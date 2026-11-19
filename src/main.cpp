@@ -17,6 +17,6 @@ int main(int argc, char* argv[]) {
             key = -key;
         }
 
-        Caesar::crypt(key, input, output);
+        Caesar::crypt_file(key, input, output);
     }
 }
