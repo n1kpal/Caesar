@@ -164,10 +164,28 @@ void Caesar::crack(const std::string &input_path) noexcept {
         }
     }
 
+    if (cnt == 0) {
+        cout << "input file not contains letters";
+        exit(0);
+    }
+
     for (int i = 0; i < 26; i++) cur_freq[i] = cur_freq[i] * 100 / cnt;
 
-    int res_key;
-    
+    int res_key = 0;
+    double min_dif = 0xffffffff;
+    for (int key = 0; key < 26; key++) {
+        double cur_dif = 0;
+        for (int i = 0; i < 26; i++) {
+            cur_dif += abs(cur_freq[(i + key) % 26] - freq[i]) * abs(cur_freq[(i + key) % 26] - freq[i]);
+        }
+        if (cur_dif < min_dif) {
+            min_dif = cur_dif;
+            res_key = key;
+        }
+    }
+
+
+    cout << "found key: " << res_key << endl;
 
 
     try {
@@ -177,8 +195,6 @@ void Caesar::crack(const std::string &input_path) noexcept {
         cout << "Couldn't open input file";
         exit(0);
     }
-
-    cout << "found key: " << (26 - res_key) % 26 << endl;
 
     while (true) {
         try {
@@ -191,7 +207,7 @@ void Caesar::crack(const std::string &input_path) noexcept {
         if (cur == 0) break;
 
         for (int i = 0; i < cur; i++) {
-            crypt_char(static_cast<char>(buf[i]), res_key, buf[i]);
+            crypt_char(static_cast<char>(buf[i]), (26 - res_key) % 26, buf[i]);
             cout << static_cast<char>(buf[i]);
         }
     }

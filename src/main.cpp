@@ -11,24 +11,32 @@ using namespace std;
 int main(int argc, char* argv[]) {
     ios_base::sync_with_stdio(false);
 
+    if (argc < 2) {
+        cout << "mode not specified, you can use:" << endl;
+        cout << ".\\bin\\main.exe encrypt [key] [input_path] [output_path]" << endl;
+        cout << ".\\bin\\main.exe decrypt [key] [input_path] [output_path]" << endl;
+        cout << ".\\bin\\main.exe bruteforce [input_path]" << endl;
+        cout << ".\\bin\\main.exe crack [input_path]" << endl;
+        exit(0);
+    }
+
     string mode(argv[1]);
 
     if (mode == "decrypt" || mode == "encrypt") {
         if (argc != 5) {
-            err_args(); 
+            cout << "incorrect quantity arguments, was expected:" << endl;
+            cout << ".\\bin\\main.exe" << mode << " [key] [input_path] [output_path]";
+            exit(0);
         }
 
-        {
-            int i = 0;
-            while (argv[2][i] != 0) {
-                if (!(48 <= argv[2][i] && argv[2][i] <= 57)) {
-                    err_args();
-                }
-                i++;
-            }
+        int key = 0;
+        try {
+            key = stoi(argv[2]);
+        } catch(...) {
+            cout << "incorrect key" << argv[2] << endl;
+            cout << "was expected number";
+            exit(0);
         }
-
-        int key = stoi(argv[2]);
         
         if (mode == "decrypt") {
             key = -key;
@@ -38,15 +46,25 @@ int main(int argc, char* argv[]) {
     }
     else if (mode == "bruteforce") {
         if (argc != 3) {
-            err_args();
+            cout << "incorrect quantity arguments, was expected:" << endl;
+            cout << ".\\bin\\main.exe brutforce [input_path]";
+            exit(0);
         }
 
         Caesar::bruteforce(argv[2]);
     } else if (mode == "crack") {
         if (argc != 3) {
-            err_args();
+            cout << "incorrect quantity arguments, was expected:" << endl;
+            cout << ".\\bin\\main.exe crack [input_path]";
+            exit(0);
         }
 
         Caesar::crack(argv[2]);
+    } else {
+        cout << "unknown mode " << argv[1] << " you can use:" << endl;
+        cout << ".\\bin\\main.exe encrypt [key] [input_path] [output_path]" << endl;
+        cout << ".\\bin\\main.exe decrypt [key] [input_path] [output_path]" << endl;
+        cout << ".\\bin\\main.exe bruteforce [input_path]" << endl;
+        cout << ".\\bin\\main.exe crack [input_path]" << endl;
     }
 }
