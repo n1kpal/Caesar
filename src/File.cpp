@@ -131,7 +131,7 @@ File::~File() {
     }
 }
 
-void File::reopen(const std::filesystem::path& p, DWORD access) {
-    File f(open(p, access, OPEN_EXISTING));
+void File::reopen(const std::filesystem::path& p, DWORD access, DWORD creation) {
+    File f(open(p, access, creation));
     this->swap(f);
 }

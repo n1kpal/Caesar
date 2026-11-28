@@ -9,6 +9,8 @@
 using namespace std;
 
 int main(int argc, char* argv[]) {
+    ios_base::sync_with_stdio(false);
+
     string mode(argv[1]);
 
     if (mode == "decrypt" || mode == "encrypt") {
@@ -40,5 +42,11 @@ int main(int argc, char* argv[]) {
         }
 
         Caesar::bruteforce(argv[2]);
+    } else if (mode == "crack") {
+        if (argc != 3) {
+            err_args();
+        }
+
+        Caesar::crack(argv[2]);
     }
 }

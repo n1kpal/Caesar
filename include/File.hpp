@@ -23,7 +23,7 @@ class File {
     std::size_t read(std::span<std::byte> buf);
     void write_all(std::span<const std::byte> data);
     std::string read_all() const;
-    void reopen(const std::filesystem::path& p, DWORD access);
+    void reopen(const std::filesystem::path& p, DWORD access, DWORD creation);
     void close();   // Явное закрытие с проверкой ошибки
 
     ~File();
