@@ -28,6 +28,7 @@ class File {
 
     ~File();
   private:
+    std::filesystem::path path_ = "";
     HANDLE h_ = INVALID_HANDLE_VALUE;
     File(HANDLE h) noexcept : h_(h) {}
 };
